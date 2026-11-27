@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exp 02 – Part D: CSS Selectors</title>
+  <style>
+    /* Element selector */
+    body { font-family: Arial, sans-serif; background: #f4f6f7; margin: 0; color: #2c3e50; }
+    h1   { color: #2980b9; }
+    p    { margin-bottom: .8rem; }
+    /* Class selector */
+    .box { background: white; border-radius: 8px; padding: 16px; margin: 16px 0; box-shadow: 0 2px 6px rgba(0,0,0,.1); }
+    /* ID selector */
+    #main-container { max-width: 900px; margin: 24px auto; padding: 0 20px; }
+    /* Universal selector */
+    * { box-sizing: border-box; }
+    /* Descendant selector */
+    .box p { color: #555; }
+    /* Child selector */
+    .box > h2 { border-bottom: 2px solid #2980b9; padding-bottom: 6px; }
+    /* Adjacent sibling */
+    h2 + p { font-style: italic; color: #7f8c8d; }
+    /* General sibling */
+    h2 ~ p { font-size: .95rem; }
+    /* Attribute selector */
+    a[href^="https"] { color: #27ae60; }
+    a[href^="https"]::after { content: " 🔒"; font-size: .75em; }
+    input[type="text"] { border: 2px solid #2980b9; border-radius: 4px; padding: 6px 10px; }
+    /* Pseudo-class */
+    .box:hover { box-shadow: 0 6px 18px rgba(0,0,0,.18); transform: translateY(-2px); transition: all .25s; }
+    li:nth-child(odd)  { background: #ebf5fb; }
+    li:nth-child(even) { background: #fef9e7; }
+    li:first-child { font-weight: bold; color: #2980b9; }
+    li:last-child  { font-style: italic; color: #7f8c8d; }
+    li:hover { color: #e74c3c; cursor: pointer; }
+    /* Pseudo-element */
+    .box::before { content: ''; display: block; height: 3px; background: #2980b9; margin: -16px -16px 12px; border-radius: 8px 8px 0 0; }
+    p::first-letter { font-size: 1.5em; font-weight: bold; color: #2980b9; }
+    /* Specificity Demo */
+    #specificity-demo .item { color: green; }   /* ID+Class wins */
+    .item { color: blue; }
+    span  { color: red; }
+  </style>
+</head>
+<body>
+  <header style="background:#2c3e50;color:white;padding:20px 32px;">
+    <h1 style="margin:0;">CSS Selectors Demo</h1>
+  </header>
+  <div id="main-container">
+
+    <div class="box">
+      <h2>Element Selectors</h2>
+      <p>Styling applied using element names: <code>body</code>, <code>h1</code>, <code>p</code>.</p>
+    </div>
+
+    <div class="box">
+      <h2>Class &amp; ID Selectors</h2>
+      <p>Class (<code>.box</code>) applies to multiple; ID (<code>#main-container</code>) applies to one unique element.</p>
+    </div>
+
+    <div class="box">
+      <h2>Pseudo-class Selectors</h2>
+      <p>Hover over list items to see <code>:hover</code>. Odd/even rows use <code>:nth-child</code>.</p>
+      <ul style="list-style:none;padding:0;">
+        <li style="padding:8px;">First item (bold, blue)</li>
+        <li style="padding:8px;">Second item</li>
+        <li style="padding:8px;">Third item</li>
+        <li style="padding:8px;">Last item (italic, grey)</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2>Attribute Selectors</h2>
+      <p><a href="https://upessocs.github.io">Secure link (https)</a> — notice the lock icon added via CSS.</p>
+      <label>Text input styled by attribute: <input type="text" placeholder="a[type='text']" /></label>
+    </div>
+
+    <div class="box" id="specificity-demo">
+      <h2>Specificity</h2>
+      <p>The paragraph below is <span class="item">styled green</span> because ID+Class (110) beats Class (10) and Element (1).</p>
+    </div>
+
+  </div>
+  <footer style="background:#2c3e50;color:white;text-align:center;padding:16px;margin-top:24px;">&copy; 2024 Backend Development Lab | Exp 02</footer>
+</body>
+</html>

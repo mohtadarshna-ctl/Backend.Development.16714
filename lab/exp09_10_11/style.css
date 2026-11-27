@@ -1,0 +1,27 @@
+/* style.css — Exp 09/10/11 */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', Arial, sans-serif; background: #f4f6f7; color: #2c3e50; }
+header { background: linear-gradient(135deg,#2c3e50,#2980b9); color: white; padding: 24px 32px; }
+header p  { opacity: .85; margin-top: 6px; }
+.page     { max-width: 1000px; margin: 32px auto; padding: 0 20px; }
+.card     { background: white; border-radius: 10px; padding: 20px; margin-bottom: 24px;
+            box-shadow: 0 2px 8px rgba(0,0,0,.1); }
+.card h2  { color: #2980b9; border-bottom: 2px solid #3498db; padding-bottom: 8px; margin-bottom: 14px; }
+.btn-row  { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+button    { padding: 10px 20px; background: #2980b9; color: white; border: none; border-radius: 6px;
+            cursor: pointer; font-size: .9rem; transition: background .2s; }
+button:hover { background: #2c3e50; }
+button.jquery { background: #1a6ea6; }
+#searchInput, #filterSelect {
+  padding: 8px 12px; border: 2px solid #bdc3c7; border-radius: 6px; font-size: .95rem; }
+#searchInput:focus, #filterSelect:focus { outline: none; border-color: #2980b9; }
+table  { width: 100%; border-collapse: collapse; }
+th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid #ecf0f1; font-size: .9rem; }
+th     { background: #2c3e50; color: white; }
+tr:nth-child(even) { background: #f8f9fa; }
+tr:hover           { background: #ebf5fb; }
+.status { padding: 8px 12px; border-radius: 6px; font-size: .85rem; font-style: italic; }
+.status.success { background: #d5f5e3; color: #1e8449; border-left: 4px solid #27ae60; }
+.status.error   { background: #fdedec; color: #922b21; border-left: 4px solid #e74c3c; }
+.obs-table th, .obs-table td { font-size: .82rem; }
+footer { background: #2c3e50; color: white; text-align: center; padding: 16px; margin-top: 32px; }

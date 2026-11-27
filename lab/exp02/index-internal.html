@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exp 02 – Part B: Internal CSS</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #fff8e1; color: #333; margin: 0; }
+    .site-header { background: #e67e22; color: white; padding: 20px 32px; }
+    .container   { max-width: 800px; margin: 24px auto; padding: 0 20px; }
+    .card        { background: white; border-left: 5px solid #e67e22; border-radius: 6px;
+                   padding: 16px; margin-bottom: 16px; box-shadow: 0 2px 6px rgba(0,0,0,.1); }
+    .card h2     { color: #e67e22; }
+    footer       { text-align: center; padding: 16px; background: #e67e22; color: white; margin-top: 24px; }
+    code         { background: #fef3cd; padding: 2px 6px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <header class="site-header"><h1>Internal CSS Demo</h1></header>
+  <div class="container">
+    <div class="card">
+      <h2>What is Internal CSS?</h2>
+      <p>Internal CSS is written inside a <code>&lt;style&gt;</code> tag within the <code>&lt;head&gt;</code> section. It applies only to that single HTML document.</p>
+    </div>
+    <div class="card">
+      <h2>When to use?</h2>
+      <p>Use internal CSS for single-page demos, prototyping, or email templates where an external file is impractical.</p>
+    </div>
+    <div class="card">
+      <h2>Cascade Priority</h2>
+      <p>Internal CSS overrides external stylesheets (when specificity is equal) but is overridden by inline styles.</p>
+      <p>Order: <strong>User Agent &lt; External &lt; Internal &lt; Inline &lt; !important</strong></p>
+    </div>
+  </div>
+  <footer>&copy; 2024 Backend Development Lab | Exp 02</footer>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exp 05 – JavaScript Demo</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #f4f6f7; color: #2c3e50; margin: 0; }
+    header { background: #2c3e50; color: white; padding: 20px 32px; }
+    main   { max-width: 900px; margin: 24px auto; padding: 0 20px; }
+    .card  { background: white; border-radius: 8px; padding: 20px; margin-bottom: 20px;
+             box-shadow: 0 2px 8px rgba(0,0,0,.1); }
+    .card h2 { color: #2980b9; border-bottom: 2px solid #3498db; padding-bottom: 6px; margin-top: 0; }
+    button { padding: 10px 22px; background: #3498db; color: white; border: none; border-radius: 6px;
+             cursor: pointer; font-size: .95rem; margin: 4px; transition: background .2s; }
+    button:hover { background: #2980b9; }
+    #output { background: #1e1e1e; color: #a8ff78; font-family: monospace; padding: 16px;
+              border-radius: 6px; min-height: 100px; white-space: pre-wrap; margin-top: 12px;
+              font-size: .9rem; max-height: 300px; overflow-y: auto; }
+    input[type="text"] { padding: 8px 12px; border: 2px solid #3498db; border-radius: 6px;
+                         font-size: .95rem; width: 220px; }
+  </style>
+</head>
+<body>
+  <header><h1>🧪 Exp 05 — JavaScript: Arrays, Objects &amp; Functions</h1></header>
+  <main>
+
+    <div class="card">
+      <h2>Arrays Demo</h2>
+      <button onclick="arrayDemo()">Run Array Demo</button>
+      <div id="output" style="min-height:60px;"></div>
+      <script>
+        function arrayDemo() {
+          const fruits = ["Apple","Banana","Cherry"];
+          fruits.push("Mango");
+          let out = "Fruits: " + fruits.join(", ") + "\n";
+          out += "Doubled: " + fruits.map(f=>f.toUpperCase()).join(", ") + "\n";
+          out += "Long (>5 chars): " + fruits.filter(f=>f.length>5).join(", ") + "\n";
+          out += "Joined: " + fruits.reduce((a,b)=>a+", "+b);
+          document.getElementById("output").textContent = out;
+        }
+      </script>
+    </div>
+
+    <div class="card">
+      <h2>Objects Demo</h2>
+      <button onclick="objectDemo()">Run Object Demo</button>
+      <div id="objOutput" style="background:#1e1e1e;color:#a8ff78;font-family:monospace;padding:16px;border-radius:6px;min-height:60px;white-space:pre-wrap;margin-top:12px;"></div>
+      <script>
+        function objectDemo() {
+          const student = { name:"Aarav Sharma", rollNo:"16714", branch:"CSE", semester:5 };
+          student.email = "aarav@example.com"; // Add
+          student.branch = "CSE (AI/ML)";       // Update
+          delete student.email;                  // Delete
+          let out = "Student Object:\n";
+          Object.entries(student).forEach(([k,v]) => out += `  ${k}: ${v}\n`);
+          out += "Keys: " + Object.keys(student).join(", ");
+          document.getElementById("objOutput").textContent = out;
+        }
+      </script>
+    </div>
+
+    <div class="card">
+      <h2>Functions Demo</h2>
+      <input type="text" id="nameInput" placeholder="Enter your name" value="Darshna" />
+      <button onclick="fnDemo()">Run Functions Demo</button>
+      <div id="fnOutput" style="background:#1e1e1e;color:#a8ff78;font-family:monospace;padding:16px;border-radius:6px;min-height:60px;white-space:pre-wrap;margin-top:12px;"></div>
+      <script>
+        function greet(name) { return `Welcome, ${name}! This is Experiment 05.`; }
+        const square = n => n * n;
+        const factorial = n => n <= 1 ? 1 : n * factorial(n - 1);
+        function fnDemo() {
+          const name = document.getElementById("nameInput").value || "Student";
+          let out = greet(name) + "\n";
+          out += "square(7) = " + square(7) + "\n";
+          out += "factorial(6) = " + factorial(6) + "\n";
+          const nums = [3,1,4,1,5,9,2,6];
+          out += "Sorted: " + [...nums].sort((a,b)=>a-b).join(", ");
+          document.getElementById("fnOutput").textContent = out;
+        }
+      </script>
+    </div>
+
+    <div class="card">
+      <h2>PBL — Library Management System</h2>
+      <input type="text" id="bookTitle" placeholder="Book title" />
+      <input type="text" id="bookAuthor" placeholder="Author" />
+      <button onclick="addBookUI()">Add Book</button>
+      <button onclick="listBooksUI()">List All</button>
+      <div id="libOutput" style="background:#1e1e1e;color:#a8ff78;font-family:monospace;padding:16px;border-radius:6px;min-height:60px;white-space:pre-wrap;margin-top:12px;"></div>
+      <script>
+        const library = [];
+        function addBook(title, author) {
+          library.push({ id: library.length+1, title, author });
+        }
+        function addBookUI() {
+          const t = document.getElementById("bookTitle").value.trim();
+          const a = document.getElementById("bookAuthor").value.trim();
+          if (!t || !a) { document.getElementById("libOutput").textContent = "❌ Enter both title and author."; return; }
+          addBook(t, a);
+          document.getElementById("bookTitle").value = "";
+          document.getElementById("bookAuthor").value = "";
+          listBooksUI();
+        }
+        function listBooksUI() {
+          if (!library.length) { document.getElementById("libOutput").textContent = "(No books yet)"; return; }
+          document.getElementById("libOutput").textContent =
+            library.map(b=>`[${b.id}] "${b.title}" — ${b.author}`).join("\n");
+        }
+        // Pre-populate
+        addBook("JS: The Good Parts","Douglas Crockford");
+        addBook("Eloquent JavaScript","Marijn Haverbeke");
+        listBooksUI();
+      </script>
+    </div>
+
+  </main>
+  <footer style="background:#2c3e50;color:white;text-align:center;padding:16px;margin-top:24px;">
+    &copy; 2024 Backend Development Lab | Exp 05
+  </footer>
+</body>
+</html>

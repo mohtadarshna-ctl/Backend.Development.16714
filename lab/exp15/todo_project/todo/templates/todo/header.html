@@ -1,0 +1,13 @@
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo">
+      <img src="{% load static %}{% static 'todo/images/logo.png' %}" alt="Task Tracker Logo" width="36" height="36" onerror="this.style.display='none'"/>
+      <a href="{% url 'task_list' %}" class="brand">✅ Task Tracker</a>
+    </div>
+    <nav class="site-nav">
+      <a href="{% url 'task_list' %}">Home</a>
+      <a href="{% url 'add_task' %}">Add Task</a>
+      <a href="/admin/">Admin</a>
+    </nav>
+  </div>
+</header>

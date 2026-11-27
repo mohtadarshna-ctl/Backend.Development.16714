@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exp 02 – Part C: Inline CSS</title>
+</head>
+<body style="font-family:Arial,sans-serif; background:#f8f9fa; margin:0;">
+  <header style="background:#8e44ad; color:white; padding:20px 32px;">
+    <h1 style="margin:0;">Inline CSS Demo</h1>
+    <p style="margin:4px 0 0; opacity:.85;">Styles applied directly on each element via <code style="background:rgba(255,255,255,.2); padding:2px 6px; border-radius:3px;">style=""</code></p>
+  </header>
+  <main style="max-width:800px; margin:24px auto; padding:0 20px;">
+    <div style="background:white; border-radius:8px; padding:20px; margin-bottom:16px; box-shadow:0 2px 8px rgba(0,0,0,.12); border-left:5px solid #8e44ad;">
+      <h2 style="color:#8e44ad; margin-top:0;">What is Inline CSS?</h2>
+      <p>Inline CSS applies styles <strong style="color:#c0392b;">directly</strong> to a single element using the <code>style</code> attribute. It has the <em>highest specificity</em> (excluding <code>!important</code>).</p>
+    </div>
+    <div style="background:white; border-radius:8px; padding:20px; margin-bottom:16px; box-shadow:0 2px 8px rgba(0,0,0,.12); border-left:5px solid #27ae60;">
+      <h2 style="color:#27ae60; margin-top:0;">Specificity Weight</h2>
+      <p>Inline = <span style="font-size:1.4rem; font-weight:bold; color:#e74c3c;">1000</span> | ID = 100 | Class = 10 | Element = 1</p>
+    </div>
+    <div style="background:white; border-radius:8px; padding:20px; margin-bottom:16px; box-shadow:0 2px 8px rgba(0,0,0,.12); border-left:5px solid #f39c12;">
+      <h2 style="color:#f39c12; margin-top:0;">When to Avoid?</h2>
+      <p>Inline CSS is hard to maintain at scale. Prefer external or internal CSS for real projects.</p>
+    </div>
+  </main>
+  <footer style="background:#8e44ad; color:white; text-align:center; padding:16px; margin-top:24px;">
+    &copy; 2024 Backend Development Lab | Exp 02
+  </footer>
+</body>
+</html>

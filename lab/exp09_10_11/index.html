@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exp 09/10/11 – AJAX, JSON, XML &amp; jQuery</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- jQuery 3.7.1 CDN (Part E) -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+<header>
+  <h1>🌐 Exp 09/10/11 — AJAX, JSON, XML &amp; jQuery</h1>
+  <p>Async data loading · Fetch API · DOMParser for XML · jQuery $.ajax · Search &amp; Filter</p>
+</header>
+
+<div class="page">
+
+  <!-- PART C — Fetch JSON -->
+  <div class="card">
+    <h2>Part C &amp; E — Student Directory (JSON)</h2>
+    <div class="btn-row">
+      <button id="loadJson">📥 Load JSON (Fetch API)</button>
+      <button id="loadJsonJQ" class="jquery">📥 Load JSON (jQuery AJAX)</button>
+    </div>
+
+    <!-- Practice Task 2: Search -->
+    <label style="font-size:.9rem;font-weight:600;">🔍 Search by Name:&nbsp;
+      <input type="text" id="searchInput" placeholder="e.g. Aarav" />
+    </label>
+    &nbsp;&nbsp;
+    <!-- Practice Task 3: Filter -->
+    <label style="font-size:.9rem;font-weight:600;">Filter by Course:&nbsp;
+      <select id="filterSelect">
+        <option value="">— All Courses —</option>
+        <option value="B.Tech CSE">B.Tech CSE</option>
+        <option value="B.Tech IT">B.Tech IT</option>
+        <option value="B.Sc CS">B.Sc CS</option>
+      </select>
+    </label>
+
+    <div id="jsonStatus" class="status" style="margin:12px 0;">Click a button to load data.</div>
+    <div id="jqStatus"   class="status" style="margin-bottom:12px;display:none;"></div>
+
+    <div id="jsonTable">
+      <table>
+        <thead><tr><th>ID</th><th>Name</th><th>Course</th><th>Sem</th><th>Email</th></tr></thead>
+        <tbody><tr><td colspan="5" style="text-align:center;color:#7f8c8d;padding:16px;">No data loaded yet</td></tr></tbody>
+      </table>
+    </div>
+
+    <!-- jQuery status uses same table, just showing message separately -->
+    <script>
+      // Show jqStatus when jQuery button is clicked
+      document.getElementById("loadJsonJQ").addEventListener("click", () => {
+        document.getElementById("jqStatus").style.display = "block";
+      });
+    </script>
+    <div id="jqTable" style="display:none;"></div>
+  </div>
+
+  <!-- PART D — Fetch XML -->
+  <div class="card">
+    <h2>Part D — Student Directory (XML via Fetch + DOMParser)</h2>
+    <div class="btn-row">
+      <button id="loadXml">📥 Load XML (Fetch + DOMParser)</button>
+    </div>
+    <div id="xmlStatus" class="status" style="margin-bottom:12px;">Click the button to load XML data.</div>
+    <div id="xmlTable">
+      <table>
+        <thead><tr><th>ID</th><th>Name</th><th>Course</th><th>Sem</th><th>Email</th></tr></thead>
+        <tbody><tr><td colspan="5" style="text-align:center;color:#7f8c8d;padding:16px;">No data loaded yet</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- PART F — Observation Table -->
+  <div class="card">
+    <h2>Part F — Observation Table: Fetch API vs jQuery AJAX</h2>
+    <table class="obs-table">
+      <thead>
+        <tr>
+          <th>Aspect</th>
+          <th>Fetch API (native JS)</th>
+          <th>jQuery $.ajax</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Syntax</td><td>Promise-based, <code>async/await</code></td><td>Callback / Promise-based</td></tr>
+        <tr><td>JSON parsing</td><td><code>response.json()</code></td><td>Auto with <code>dataType: "json"</code></td></tr>
+        <tr><td>XML parsing</td><td>Manual <code>DOMParser</code></td><td>Auto jQuery XML parsing</td></tr>
+        <tr><td>Error handling</td><td>Must check <code>response.ok</code></td><td>Separate <code>error</code> callback</td></tr>
+        <tr><td>Browser support</td><td>All modern browsers</td><td>All (incl. older IE via jQuery)</td></tr>
+        <tr><td>Bundle size</td><td>0 KB (built-in)</td><td>~87 KB (jQuery CDN)</td></tr>
+        <tr><td>DevTools</td><td>Network tab → XHR/Fetch filter</td><td>Same</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- How to run notice -->
+  <div class="card" style="border-left:4px solid #f39c12;background:#fef9e7;">
+    <h2 style="color:#d35400;">⚠️ Important: Run via Live Server</h2>
+    <p>This page uses <strong>Fetch API</strong> which requires an HTTP server. Open with <strong>VS Code → Live Server</strong> or any local HTTP server. Opening directly as <code>file://</code> will block CORS and return network errors.</p>
+  </div>
+
+</div>
+
+<footer>&copy; 2024 Backend Development Lab | Exp 09/10/11 | CSFS3008P</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

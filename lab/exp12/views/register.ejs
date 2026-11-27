@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title><%= title %></title>
+  <style>
+    body{font-family:Arial,sans-serif;background:#f4f6f7;margin:0;color:#2c3e50;}
+    header{background:#2c3e50;color:white;padding:20px 32px;}
+    nav a{color:#ecf0f1;text-decoration:none;}
+    main{max-width:600px;margin:32px auto;padding:0 20px;}
+    .card{background:white;border-radius:10px;padding:24px;box-shadow:0 2px 8px rgba(0,0,0,.1);}
+    label{display:block;margin-bottom:4px;font-weight:600;font-size:.9rem;}
+    input,select{width:100%;padding:10px 12px;border:2px solid #bdc3c7;border-radius:6px;
+                 font-size:.95rem;margin-bottom:14px;box-sizing:border-box;}
+    input:focus,select:focus{outline:none;border-color:#3498db;}
+    button{padding:10px 24px;background:#3498db;color:white;border:none;border-radius:6px;cursor:pointer;font-size:1rem;}
+    button:hover{background:#2c3e50;}
+    .result{background:#d5f5e3;border-left:4px solid #27ae60;padding:14px;border-radius:6px;margin-top:16px;}
+    footer{background:#2c3e50;color:white;text-align:center;padding:16px;margin-top:32px;}
+  </style>
+</head>
+<body>
+  <header><h1>📋 <%= title %></h1><nav><a href="/">← Home</a></nav></header>
+  <main>
+    <div class="card">
+      <% if (result) { %>
+        <div class="result">
+          <h2>✅ Registered!</h2>
+          <p><strong>Name:</strong> <%= result.name %></p>
+          <p><strong>Email:</strong> <%= result.email %></p>
+          <p><strong>Course:</strong> <%= result.course %></p>
+          <p><strong>Semester:</strong> <%= result.semester %></p>
+        </div>
+        <br/>
+      <% } %>
+      <h2>Registration Form</h2>
+      <form action="/register" method="POST">
+        <label>Full Name</label>
+        <input type="text" name="name" placeholder="Your name" required />
+        <label>Email</label>
+        <input type="email" name="email" placeholder="name@example.com" required />
+        <label>Course</label>
+        <select name="course">
+          <option>B.Tech CSE</option>
+          <option>B.Tech IT</option>
+          <option>B.Sc CS</option>
+        </select>
+        <label>Semester</label>
+        <input type="number" name="semester" min="1" max="8" placeholder="1–8" />
+        <button type="submit">Register</button>
+      </form>
+    </div>
+  </main>
+  <footer>&copy; 2024 Backend Development Lab | Exp 12</footer>
+</body>
+</html>

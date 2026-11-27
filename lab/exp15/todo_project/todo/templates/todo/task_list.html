@@ -1,0 +1,40 @@
+{% extends 'todo/base.html' %}
+
+{% block title %}Task Tracker — All Tasks{% endblock %}
+
+{% block content %}
+<section class="task-section">
+  <div class="task-header">
+    <h1>My Tasks</h1>
+    <a href="{% url 'add_task' %}" class="btn btn-primary">+ Add Task</a>
+  </div>
+
+  {% if tasks %}
+    <ul class="task-list">
+      {% for task in tasks %}
+      <li class="task-item {% if task.completed %}done{% endif %}">
+        <span class="task-title">{{ task.title }}</span>
+        <small class="task-date">{{ task.created_at|date:"d M Y, H:i" }}</small>
+        <div class="task-actions">
+          <form action="{% url 'toggle_task' task.id %}" method="POST">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-toggle">
+              {% if task.completed %}↩ Undo{% else %}✔ Done{% endif %}
+            </button>
+          </form>
+          <form action="{% url 'delete_task' task.id %}" method="POST"
+                onsubmit="return confirm('Delete this task?')">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-delete">🗑 Delete</button>
+          </form>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <div class="empty-state">
+      <p>🎯 No tasks yet! <a href="{% url 'add_task' %}">Add your first task</a>.</p>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

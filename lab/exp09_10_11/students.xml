@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<students>
+  <student>
+    <id>101</id>
+    <name>Aarav</name>
+    <course>B.Tech CSE</course>
+    <semester>5</semester>
+    <email>aarav@example.com</email>
+  </student>
+  <student>
+    <id>102</id>
+    <name>Meera</name>
+    <course>B.Tech IT</course>
+    <semester>3</semester>
+    <email>meera@example.com</email>
+  </student>
+  <student>
+    <id>103</id>
+    <name>Kabir</name>
+    <course>B.Tech CSE</course>
+    <semester>7</semester>
+    <email>kabir@example.com</email>
+  </student>
+  <student>
+    <id>104</id>
+    <name>Priya</name>
+    <course>B.Sc CS</course>
+    <semester>2</semester>
+    <email>priya@example.com</email>
+  </student>
+  <student>
+    <id>105</id>
+    <name>Rohan</name>
+    <course>B.Tech IT</course>
+    <semester>6</semester>
+    <email>rohan@example.com</email>
+  </student>
+</students>

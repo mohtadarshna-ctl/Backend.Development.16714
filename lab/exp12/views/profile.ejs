@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Profile — <%= student.name %></title>
+  <style>
+    body{font-family:Arial,sans-serif;background:#f4f6f7;margin:0;color:#2c3e50;}
+    header{background:#2c3e50;color:white;padding:20px 32px;}
+    nav a{color:#ecf0f1;text-decoration:none;}
+    main{max-width:600px;margin:40px auto;padding:0 20px;}
+    .card{background:white;border-radius:10px;padding:28px;box-shadow:0 2px 8px rgba(0,0,0,.1);}
+    .avatar{width:80px;height:80px;border-radius:50%;background:#3498db;color:white;display:flex;
+            align-items:center;justify-content:center;font-size:2rem;margin-bottom:16px;}
+    .field{margin-bottom:10px;font-size:.95rem;}
+    .label{font-weight:bold;color:#7f8c8d;font-size:.8rem;text-transform:uppercase;letter-spacing:.5px;}
+    footer{background:#2c3e50;color:white;text-align:center;padding:16px;margin-top:32px;}
+  </style>
+</head>
+<body>
+  <header><h1>🎓 Student Profile</h1><nav><a href="/users">← All Students</a></nav></header>
+  <main>
+    <div class="card">
+      <div class="avatar"><%= student.name[0].toUpperCase() %></div>
+      <h2><%= student.name %></h2>
+      <% if (student.id) { %><div class="field"><span class="label">ID</span><p><%= student.id %></p></div><% } %>
+      <% if (student.course) { %><div class="field"><span class="label">Course</span><p><%= student.course %></p></div><% } %>
+      <% if (student.semester) { %><div class="field"><span class="label">Semester</span><p><%= student.semester %></p></div><% } %>
+      <% if (student.email) { %><div class="field"><span class="label">Email</span><p><%= student.email %></p></div><% } %>
+      <% if (student.rollNo) { %><div class="field"><span class="label">Roll No</span><p><%= student.rollNo %></p></div><% } %>
+      <% if (student.branch) { %><div class="field"><span class="label">Branch</span><p><%= student.branch %></p></div><% } %>
+    </div>
+  </main>
+  <footer>&copy; 2024 Backend Development Lab | Exp 12</footer>
+</body>
+</html>

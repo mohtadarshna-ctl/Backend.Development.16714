@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exp 02 – Part F: Animations &amp; Transitions</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #1a1a2e; color: #eee; margin: 0; min-height: 100vh; }
+    .page { max-width: 900px; margin: 0 auto; padding: 32px 20px; }
+    h2   { color: #3498db; border-bottom: 2px solid #3498db; padding-bottom: 6px; margin-top: 40px; }
+
+    /* --- Transitions --- */
+    .btn-hover {
+      display: inline-block; padding: 12px 28px; background: #3498db; color: white;
+      border-radius: 6px; cursor: pointer; border: none; font-size: 1rem;
+      transition: background .3s ease, transform .2s ease, box-shadow .3s ease;
+    }
+    .btn-hover:hover { background: #2ecc71; transform: scale(1.07); box-shadow: 0 6px 18px rgba(46,204,113,.5); }
+
+    .card-flip {
+      width: 200px; height: 120px; background: #2c3e50; border-radius: 8px; color: white;
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
+      transition: transform .4s cubic-bezier(.25,.46,.45,.94), background .4s;
+    }
+    .card-flip:hover { transform: rotateY(10deg) rotateX(5deg); background: #e74c3c; }
+
+    /* --- Keyframe Animations --- */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50%       { transform: scale(1.12); }
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes typewriter {
+      from { width: 0; }
+      to   { width: 24ch; }
+    }
+    @keyframes blink { 50% { border-color: transparent; } }
+    @keyframes gradientShift {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .anim-fadein  { animation: fadeInUp .8s ease both; }
+    .anim-pulse   { display: inline-block; animation: pulse 1.5s ease infinite; }
+    .spinner      { width: 48px; height: 48px; border: 5px solid rgba(255,255,255,.2);
+                    border-top-color: #3498db; border-radius: 50%; animation: spin .9s linear infinite; }
+    .typewriter   { overflow: hidden; white-space: nowrap; border-right: 3px solid #3498db;
+                    width: 0; font-size: 1.2rem; color: #2ecc71; font-family: monospace;
+                    animation: typewriter 2.5s steps(24) forwards, blink .75s step-end infinite; }
+    .gradient-bg  { height: 80px; border-radius: 8px; margin-top: 12px;
+                    background: linear-gradient(270deg, #3498db, #e74c3c, #2ecc71, #f39c12);
+                    background-size: 800% 800%;
+                    animation: gradientShift 5s ease infinite; }
+
+    /* --- Timing Functions Demo --- */
+    .timing-demo { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
+    .timing-bar  { height: 36px; width: 100%; background: #2c3e50; border-radius: 6px; overflow: hidden; cursor: pointer; }
+    .timing-bar .fill { height: 100%; background: #3498db; width: 30%; border-radius: 6px; }
+    .timing-bar:hover .fill { width: 90%; }
+    .t-linear     .fill { transition: width 1s linear; }
+    .t-ease       .fill { transition: width 1s ease; }
+    .t-ease-in    .fill { transition: width 1s ease-in; }
+    .t-ease-out   .fill { transition: width 1s ease-out; }
+    .t-cubic      .fill { transition: width 1s cubic-bezier(.68,-0.55,.27,1.55); }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <h1 class="anim-fadein">🎬 CSS Animations &amp; Transitions</h1>
+
+    <h2>Hover Transitions</h2>
+    <button class="btn-hover">Hover me!</button>
+    &nbsp;&nbsp;
+    <div class="card-flip" style="display:inline-flex;">Card 3D Hover</div>
+
+    <h2>Keyframe Animations</h2>
+    <div style="display:flex; gap:32px; align-items:center; flex-wrap:wrap; margin-top:12px;">
+      <div>
+        <p style="margin:0 0 8px;">Fade In Up</p>
+        <div class="anim-fadein" style="background:#2c3e50;padding:12px 24px;border-radius:6px;">Hello World</div>
+      </div>
+      <div>
+        <p style="margin:0 0 8px;">Pulse</p>
+        <span class="anim-pulse" style="font-size:2rem;">❤️</span>
+      </div>
+      <div>
+        <p style="margin:0 0 8px;">Spinner</p>
+        <div class="spinner"></div>
+      </div>
+    </div>
+
+    <h2>Typewriter Effect</h2>
+    <p class="typewriter">Hello, Backend Developer!</p>
+
+    <h2>Animated Gradient Background</h2>
+    <div class="gradient-bg"></div>
+
+    <h2>Timing Functions (hover each bar)</h2>
+    <div class="timing-demo">
+      <div><code>linear</code>
+        <div class="timing-bar t-linear"><div class="fill"></div></div>
+      </div>
+      <div><code>ease</code>
+        <div class="timing-bar t-ease"><div class="fill"></div></div>
+      </div>
+      <div><code>ease-in</code>
+        <div class="timing-bar t-ease-in"><div class="fill"></div></div>
+      </div>
+      <div><code>ease-out</code>
+        <div class="timing-bar t-ease-out"><div class="fill"></div></div>
+      </div>
+      <div><code>cubic-bezier(.68,-0.55,.27,1.55) — elastic bounce</code>
+        <div class="timing-bar t-cubic"><div class="fill" style="background:#e74c3c;"></div></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

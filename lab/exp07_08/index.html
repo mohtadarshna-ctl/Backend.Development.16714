@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exp 07/08 – ES6, DOM Manipulation & Event Handling</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #f0f4f8; color: #2c3e50; min-height: 100vh; }
+    header { background: linear-gradient(135deg,#2c3e50,#3498db); color: white; padding: 24px 32px; }
+    header p  { opacity:.85; margin-top:6px; }
+
+    .page { max-width: 800px; margin: 32px auto; padding: 0 20px; }
+
+    /* Demo Sections */
+    .section { background: white; border-radius: 10px; padding: 20px; margin-bottom: 20px;
+               box-shadow: 0 2px 8px rgba(0,0,0,.1); }
+    .section h2 { color: #2980b9; border-bottom: 2px solid #3498db; padding-bottom: 8px; margin-bottom: 14px; }
+    .demo-output { background: #f8f9fa; border-left: 4px solid #3498db; padding: 12px; border-radius: 4px;
+                   font-family: monospace; font-size: .9rem; margin-top: 10px; white-space: pre-wrap; }
+    button { padding: 8px 18px; background: #3498db; color: white; border: none; border-radius: 6px;
+             cursor: pointer; font-size: .9rem; margin: 4px; transition: background .2s; }
+    button:hover { background: #2980b9; }
+    button.active { background: #27ae60; }
+
+    /* To-Do App */
+    .todo-app { background: white; border-radius: 10px; padding: 24px; box-shadow: 0 2px 8px rgba(0,0,0,.1); }
+    .todo-app h2 { color: #2c3e50; margin-bottom: 16px; }
+    #taskForm { display: flex; gap: 10px; margin-bottom: 14px; }
+    #taskInput { flex: 1; padding: 10px 14px; border: 2px solid #bdc3c7; border-radius: 8px; font-size: 1rem; }
+    #taskInput:focus { outline: none; border-color: #3498db; }
+    #taskForm button { padding: 10px 20px; }
+    .filters { display: flex; gap: 8px; margin-bottom: 14px; }
+    .filter-btn { background: #ecf0f1; color: #2c3e50; }
+    .filter-btn.active { background: #2c3e50; color: white; }
+    #taskList { list-style: none; display: flex; flex-direction: column; gap: 8px; min-height: 60px; }
+    .task-item { display: flex; align-items: center; gap: 10px; padding: 12px 14px; background: #f8f9fa;
+                 border-radius: 8px; border-left: 4px solid #3498db; transition: all .2s; }
+    .task-item.done { opacity: .65; border-left-color: #27ae60; background: #eafaf1; }
+    .task-item.done .task-title { text-decoration: line-through; color: #7f8c8d; }
+    .task-title { flex: 1; font-size: .95rem; }
+    .task-date  { font-size: .75rem; color: #95a5a6; white-space: nowrap; }
+    .task-actions { display: flex; gap: 6px; }
+    .btn-toggle { background: #27ae60; }
+    .btn-toggle:hover { background: #1e8449; }
+    .btn-delete { background: #e74c3c; }
+    .btn-delete:hover { background: #c0392b; }
+    .footer-row { display: flex; justify-content: space-between; align-items: center; margin-top: 14px;
+                  font-size: .85rem; color: #7f8c8d; }
+    footer { background: #2c3e50; color: white; text-align: center; padding: 16px; margin-top: 32px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>⚡ Exp 07/08 — ES6, DOM Manipulation &amp; Event Handling</h1>
+  <p>ES6 features · DOM API · Event handling · Async/Await · Event delegation</p>
+</header>
+
+<div class="page">
+
+  <!-- ES6 Features Demo -->
+  <div class="section">
+    <h2>🔷 ES6 Features Demo</h2>
+    <button onclick="es6Demo()">Run ES6 Demo</button>
+    <div class="demo-output" id="es6Out">Click the button to run…</div>
+    <script>
+      function es6Demo() {
+        // let/const
+        let count = 0; const PI = 3.14159;
+        // Arrow + template literal
+        const area = r => `Circle area (r=${r}): ${(PI * r * r).toFixed(2)}`;
+        // Destructuring
+        const [first, ...rest] = [10, 20, 30, 40];
+        const { name, branch = "CSE" } = { name: "Darshna" };
+        // Default param
+        const greet = (n = "Student") => `Hello, ${n}!`;
+        // Spread
+        const a = [1,2,3], b = [4,5,6], merged = [...a,...b];
+        // Class
+        class Animal {
+          constructor(name) { this.name = name; }
+          speak() { return `${this.name} makes a sound.`; }
+        }
+        class Dog extends Animal {
+          speak() { return `${this.name} barks! 🐕`; }
+        }
+        const dog = new Dog("Rex");
+
+        document.getElementById("es6Out").textContent = [
+          `let/const — count: ${count}, PI: ${PI}`,
+          area(5),
+          `Destructuring — first: ${first}, rest: [${rest}]`,
+          `Object destructuring — name: ${name}, branch: ${branch}`,
+          `Default param — ${greet()}`,
+          `Spread merge — [${merged}]`,
+          `Class — ${dog.speak()}`
+        ].join("\n");
+      }
+    </script>
+  </div>
+
+  <!-- DOM Manipulation Demo -->
+  <div class="section">
+    <h2>🔷 DOM Manipulation Demo</h2>
+    <div id="domTarget" style="padding:12px;background:#ecf0f1;border-radius:6px;min-height:40px;">
+      Original text — manipulate me!
+    </div>
+    <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;">
+      <button onclick="document.getElementById('domTarget').textContent='Text changed via textContent ✅'">Change Text</button>
+      <button onclick="document.getElementById('domTarget').innerHTML='<strong>Bold HTML</strong> via innerHTML 🏷️'">Change HTML</button>
+      <button onclick="document.getElementById('domTarget').style.background='#d5f5e3'">Change Style</button>
+      <button onclick="document.getElementById('domTarget').classList.toggle('highlight')" style="background:#f39c12;">Toggle Class</button>
+      <button onclick="
+        const el=document.createElement('p');
+        el.textContent='New element appended! 🆕';
+        el.style.color='#2980b9';
+        document.getElementById('domTarget').appendChild(el);" style="background:#8e44ad;">Append Element</button>
+      <button onclick="document.getElementById('domTarget').innerHTML='Original text — manipulate me!';document.getElementById('domTarget').style.background='';" style="background:#e74c3c;">Reset</button>
+    </div>
+    <style>.highlight{background:#fef9e7!important;border:2px solid #f39c12;}</style>
+  </div>
+
+  <!-- Event Handling Demo -->
+  <div class="section">
+    <h2>🔷 Event Handling Demo</h2>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;">
+      <div>
+        <p><strong>Mouse Events</strong></p>
+        <div id="mouseBox" style="width:140px;height:80px;background:#3498db;color:white;border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;user-select:none;">Hover / Click</div>
+        <div class="demo-output" id="mouseOut" style="margin-top:8px;min-height:40px;">—</div>
+      </div>
+      <div>
+        <p><strong>Keyboard Events</strong></p>
+        <input id="keyInput" type="text" placeholder="Type here…" style="padding:8px;border:2px solid #bdc3c7;border-radius:6px;font-size:.95rem;" />
+        <div class="demo-output" id="keyOut" style="margin-top:8px;min-height:40px;">—</div>
+      </div>
+    </div>
+    <script>
+      const mb = document.getElementById("mouseBox");
+      const mo = document.getElementById("mouseOut");
+      mb.addEventListener("mouseenter", () => { mb.style.background="#27ae60"; mo.textContent="mouseenter 🟢"; });
+      mb.addEventListener("mouseleave", () => { mb.style.background="#3498db"; mo.textContent="mouseleave 🔵"; });
+      mb.addEventListener("click",      () => { mo.textContent="click! 🖱️ at " + new Date().toLocaleTimeString(); });
+      mb.addEventListener("dblclick",   () => { mo.textContent="dblclick! ⚡"; });
+
+      document.getElementById("keyInput").addEventListener("keydown", e => {
+        document.getElementById("keyOut").textContent =
+          `Key: "${e.key}" | Code: ${e.code} | Shift: ${e.shiftKey} | Ctrl: ${e.ctrlKey}`;
+      });
+    </script>
+  </div>
+
+  <!-- Event Bubbling/Delegation Demo -->
+  <div class="section">
+    <h2>🔷 Event Bubbling &amp; Delegation</h2>
+    <div id="outer" style="background:#fef9e7;padding:16px;border-radius:8px;border:2px solid #f39c12;cursor:pointer;">
+      OUTER div
+      <div id="inner" style="background:#fdedec;padding:12px;border-radius:6px;border:2px solid #e74c3c;margin-top:8px;cursor:pointer;">
+        INNER div — click here and see bubbling
+      </div>
+    </div>
+    <div class="demo-output" id="bubbleOut" style="margin-top:8px;">—</div>
+    <script>
+      const bubbleLog = [];
+      document.getElementById("outer").addEventListener("click", () => { bubbleLog.unshift("🟡 Outer clicked (bubbled)"); document.getElementById("bubbleOut").textContent = bubbleLog.slice(0,4).join("\n"); });
+      document.getElementById("inner").addEventListener("click", e => { e.stopPropagation(); bubbleLog.unshift("🔴 Inner clicked (stopPropagation called)"); document.getElementById("bubbleOut").textContent = bubbleLog.slice(0,4).join("\n"); });
+    </script>
+  </div>
+
+  <!-- To-Do App (ES6 Class + Event Delegation) -->
+  <div class="todo-app">
+    <h2>✅ ES6 To-Do List (Full App)</h2>
+    <form id="taskForm">
+      <input type="text" id="taskInput" placeholder="Add a new task…" autocomplete="off" />
+      <button type="submit">Add Task</button>
+    </form>
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="active">Active</button>
+      <button class="filter-btn" data-filter="done">Done</button>
+    </div>
+    <ul id="taskList"></ul>
+    <div class="footer-row">
+      <span id="taskCount">0 remaining</span>
+      <button id="clearBtn" style="background:#e74c3c;font-size:.8rem;padding:6px 12px;">Clear Completed</button>
+    </div>
+  </div>
+
+</div>
+
+<footer>&copy; 2024 Backend Development Lab | Exp 07/08 | CSFS3008P</footer>
+
+<script src="app.js" type="module"></script>
+</body>
+</html>

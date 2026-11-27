@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exp 03 – Responsive Web Page</title>
+  <style>
+    /* ===== Base / Reset ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #f4f6f7; color: #2c3e50; }
+
+    /* ===== Task 1 — Semantic Structure & Header ===== */
+    .site-header {
+      background: linear-gradient(135deg, #2c3e50, #3498db);
+      color: white; padding: 24px 32px; text-align: center;
+    }
+    .site-header h1 { font-size: 2.2rem; letter-spacing: 1px; }
+    .site-header p  { opacity: .85; margin-top: 6px; }
+
+    /* ===== Task 4 — Responsive Nav ===== */
+    nav { background: #2c3e50; }
+    .nav-links { display: flex; list-style: none; justify-content: center; gap: 4px; padding: 0 20px; }
+    .nav-links a { display: block; color: #ecf0f1; text-decoration: none; padding: 12px 18px;
+                   transition: background .2s; border-radius: 4px; }
+    .nav-links a:hover { background: #3498db; }
+
+    /* ===== Task 2 — Flexbox Cards ===== */
+    .container { display: flex; gap: 20px; padding: 32px 24px; max-width: 1100px; margin: 0 auto; }
+    .card { flex: 1; background: white; border-radius: 10px; padding: 24px;
+            box-shadow: 0 2px 10px rgba(0,0,0,.1); transition: transform .3s, box-shadow .3s; }
+    .card:hover { transform: translateY(-6px); box-shadow: 0 8px 24px rgba(0,0,0,.18); }
+    .card h2 { color: #2980b9; border-bottom: 2px solid #3498db; padding-bottom: 8px; margin-bottom: 12px; }
+
+    /* Responsive image */
+    .card img { max-width: 100%; height: auto; border-radius: 6px; margin-top: 12px; }
+
+    /* ===== Task 5 — CSS Grid ===== */
+    .grid-section { background: #ecf0f1; padding: 32px 24px; }
+    .grid-section h2 { text-align: center; margin-bottom: 20px; color: #2c3e50; }
+    .grid-container { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; max-width: 1100px; margin: 0 auto; }
+    .grid-card { background: white; border-radius: 10px; padding: 20px; text-align: center;
+                 box-shadow: 0 2px 8px rgba(0,0,0,.1); }
+    .grid-card span { font-size: 2.5rem; display: block; margin-bottom: 8px; }
+
+    /* Sticky footer */
+    footer { background: #2c3e50; color: #ecf0f1; text-align: center; padding: 20px; position: sticky; bottom: 0; }
+
+    /* ===== Task 3 & 4 — Media Queries ===== */
+    /* Tablet: ≤ 768px */
+    @media (max-width: 768px) {
+      .site-header h1 { font-size: 1.5rem; }
+      .nav-links { flex-wrap: wrap; }
+      .nav-links a  { padding: 10px 12px; font-size: .9rem; }
+      /* Flexbox → column */
+      .container { flex-direction: column; padding: 20px 16px; }
+      /* Grid → 2 col */
+      .grid-container { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* Phone: ≤ 480px */
+    @media (max-width: 480px) {
+      .site-header h1 { font-size: 1.2rem; }
+      .nav-links { flex-direction: column; align-items: center; }
+      .nav-links a { padding: 10px; width: 100%; text-align: center; }
+      /* Grid → 1 col */
+      .grid-container { grid-template-columns: 1fr; }
+    }
+
+    /* Wide desktop: ≥ 1024px — Exercise 1: 4 columns */
+    @media (min-width: 1024px) {
+      .grid-container { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    /* Dark mode — Exercise 3 */
+    @media (prefers-color-scheme: dark) {
+      body { background: #1a1a1a; color: #e0e0e0; }
+      .card, .grid-card { background: #2a2a2a; color: #e0e0e0; }
+      nav { background: #111; }
+      .grid-section { background: #222; }
+      footer { background: #111; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Task 4 — Nav -->
+  <nav>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#experiments">Experiments</a></li>
+      <li><a href="#resources">Resources</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Task 1 — Header -->
+  <header class="site-header" id="home">
+    <h1>Responsive Web Page</h1>
+    <p>Experiment 03 — HTML5 + CSS3 Flexbox, Grid &amp; Media Queries (no frameworks)</p>
+  </header>
+
+  <!-- Task 2 — Flexbox Cards -->
+  <main>
+    <section class="container" id="about">
+      <div class="card">
+        <h2>🧪 HTML5</h2>
+        <p>Semantic elements provide meaning to the content: <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;footer&gt;</code>.</p>
+        <!-- Exercise 2: Responsive image -->
+        <img src="https://via.placeholder.com/400x200?text=HTML5" alt="HTML5 diagram" />
+      </div>
+      <div class="card">
+        <h2>🎨 CSS3</h2>
+        <p>CSS3 brings Flexbox, Grid, custom properties, animations, and responsive design through media queries — no JavaScript required.</p>
+        <img src="https://via.placeholder.com/400x200?text=CSS3" alt="CSS3 diagram" />
+      </div>
+      <div class="card">
+        <h2>📱 Responsive</h2>
+        <p>Responsive design ensures your page looks great on mobile phones, tablets, laptops, and wide desktop monitors.</p>
+        <img src="https://via.placeholder.com/400x200?text=Responsive" alt="Responsive design" />
+      </div>
+    </section>
+
+    <!-- Task 5 — CSS Grid Section -->
+    <section class="grid-section" id="experiments">
+      <h2>Experiments (CSS Grid)</h2>
+      <div class="grid-container">
+        <div class="grid-card"><span>🧱</span><h3>Exp 01</h3><p>HTML5 Elements</p></div>
+        <div class="grid-card"><span>🎨</span><h3>Exp 02</h3><p>CSS Stylesheets</p></div>
+        <div class="grid-card"><span>📐</span><h3>Exp 03</h3><p>Responsive Design</p></div>
+        <div class="grid-card"><span>⚡</span><h3>Exp 04</h3><p>Bootstrap</p></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Sticky Footer -->
+  <footer>
+    <p>Resize this window to see the layout adapt across breakpoints (480px, 768px, 1024px).</p>
+    <p>&copy; 2024 Backend Development Lab | CSFS3008P</p>
+  </footer>
+
+</body>
+</html>

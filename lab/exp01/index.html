@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exp 01 – All HTML5 Elements</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; background: #f9f9f9; color: #333; }
+    header, footer { background: #2c3e50; color: white; padding: 16px; border-radius: 6px; }
+    nav a { color: #ecf0f1; margin-right: 14px; text-decoration: none; }
+    nav a:hover { text-decoration: underline; }
+    main { margin-top: 20px; }
+    section { background: white; padding: 16px; margin-bottom: 16px; border-radius: 6px; box-shadow: 0 1px 4px rgba(0,0,0,.1); }
+    table { border-collapse: collapse; width: 100%; }
+    table, th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    thead { background: #2c3e50; color: white; }
+    tfoot { background: #ecf0f1; font-weight: bold; }
+    form fieldset { border: 1px solid #ccc; padding: 14px; border-radius: 6px; margin-bottom: 14px; }
+    form input, form select, form textarea { width: 100%; padding: 8px; margin-top: 6px; box-sizing: border-box; border-radius: 4px; border: 1px solid #ccc; }
+    form button { margin-top: 10px; padding: 10px 24px; background: #2c3e50; color: white; border: none; border-radius: 4px; cursor: pointer; }
+    figure { display: inline-block; margin: 10px; text-align: center; }
+    dialog { border-radius: 8px; padding: 24px; border: none; box-shadow: 0 4px 20px rgba(0,0,0,.3); }
+    dialog::backdrop { background: rgba(0,0,0,.5); }
+  </style>
+</head>
+<body>
+
+<!-- ===== PART A: Semantic Structure ===== -->
+<header>
+  <h1>🌐 HTML5 Elements Showcase</h1>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#text">Text</a>
+    <a href="#lists">Lists</a>
+    <a href="#table">Table</a>
+    <a href="#form">Form</a>
+    <a href="#media">Media</a>
+    <a href="#interactive">Interactive</a>
+  </nav>
+</header>
+
+<main>
+  <!-- Section: Home / About -->
+  <section id="home">
+    <h2>Welcome</h2>
+    <p>This page demonstrates every major <strong>HTML5</strong> element as part of Experiment 01 for <em>Backend Development Lab (CSFS3008P)</em>.</p>
+  </section>
+
+  <!-- ===== PART B: Text Formatting ===== -->
+  <section id="text">
+    <h2>Text Formatting</h2>
+    <p><strong>Bold</strong>, <em>Italic</em>, <mark>Highlighted</mark>, <del>Deleted</del>, <ins>Inserted</ins></p>
+    <p>Code: <code>console.log("Hello")</code> | Keyboard: <kbd>Ctrl + S</kbd></p>
+    <p>Subscript H<sub>2</sub>O | Superscript E=mc<sup>2</sup></p>
+    <p><abbr title="HyperText Markup Language">HTML</abbr> | <cite>HTML5 Spec</cite></p>
+  </section>
+
+  <!-- ===== PART B: Lists ===== -->
+  <section id="lists">
+    <h2>Lists</h2>
+    <h3>Unordered</h3>
+    <ul>
+      <li>HTML5
+        <ul><li>Semantic Tags</li><li>Forms API</li></ul>
+      </li>
+      <li>CSS3</li>
+      <li>JavaScript</li>
+    </ul>
+    <h3>Ordered</h3>
+    <ol>
+      <li>Plan</li>
+      <li>Design</li>
+      <li>Develop</li>
+      <li>Test</li>
+    </ol>
+    <h3>Description List</h3>
+    <dl>
+      <dt>HTML</dt><dd>Structure of the web page</dd>
+      <dt>CSS</dt><dd>Styling and layout</dd>
+      <dt>JS</dt><dd>Interactivity and behaviour</dd>
+    </dl>
+  </section>
+
+  <!-- ===== PART C: Table ===== -->
+  <section id="table">
+    <h2>Table – Backend Frameworks Comparison</h2>
+    <table>
+      <caption>Popular Backend Frameworks</caption>
+      <thead>
+        <tr><th>Framework</th><th>Language</th><th>Learning Curve</th><th>Use Case</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Express.js</td><td>JavaScript</td><td>Low</td><td>REST APIs, Microservices</td></tr>
+        <tr><td>Django</td><td>Python</td><td>Medium</td><td>Full-stack web apps</td></tr>
+        <tr><td>Flask</td><td>Python</td><td>Low</td><td>Lightweight APIs</td></tr>
+        <tr><td>Spring Boot</td><td>Java</td><td>High</td><td>Enterprise applications</td></tr>
+      </tbody>
+      <tfoot>
+        <tr><td colspan="4">Data as of 2024 — choose based on project requirements</td></tr>
+      </tfoot>
+    </table>
+  </section>
+
+  <!-- ===== PART D: Form ===== -->
+  <section id="form">
+    <h2>Form – All Input Types</h2>
+    <form action="/submit" method="POST" id="contactForm">
+
+      <fieldset>
+        <legend>Personal Information</legend>
+        <label>Full Name: <input type="text" name="name" placeholder="John Doe" required /></label>
+        <label>Email: <input type="email" name="email" placeholder="john@example.com" required /></label>
+        <label>Phone: <input type="tel" name="phone" pattern="[0-9]{10}" placeholder="10-digit number" /></label>
+        <label>Age: <input type="number" name="age" min="1" max="120" /></label>
+        <label>Date of Birth: <input type="date" name="dob" /></label>
+        <label>Website URL: <input type="url" name="website" placeholder="https://example.com" /></label>
+        <label>Favorite Color: <input type="color" name="color" value="#2c3e50" /></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Preferences</legend>
+        <label>Course:
+          <select name="course">
+            <optgroup label="Engineering">
+              <option>B.Tech CSE</option>
+              <option>B.Tech IT</option>
+            </optgroup>
+            <optgroup label="Science">
+              <option>B.Sc CS</option>
+            </optgroup>
+          </select>
+        </label>
+        <label>Gender:
+          <input type="radio" name="gender" value="male"> Male
+          <input type="radio" name="gender" value="female"> Female
+          <input type="radio" name="gender" value="other"> Other
+        </label>
+        <label>
+          <input type="checkbox" name="terms" required /> I accept the Terms &amp; Conditions
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Additional Details</legend>
+        <label>Experience Level (1–10):
+          <input type="range" name="exp" min="1" max="10" id="expRange" oninput="expOut.value=expRange.value" />
+          <output name="expOut" id="expOut">5</output>
+        </label>
+        <label>Message: <textarea name="message" rows="4" placeholder="Your message…"></textarea></label>
+        <label>Upload Resume: <input type="file" name="resume" accept=".pdf,.doc,.docx" /></label>
+      </fieldset>
+
+      <button type="submit">Submit</button>
+      <button type="reset">Reset</button>
+    </form>
+  </section>
+
+  <!-- ===== PART E: Multimedia ===== -->
+  <section id="media">
+    <h2>Multimedia Elements</h2>
+
+    <h3>Responsive Image (picture)</h3>
+    <picture>
+      <source media="(min-width: 800px)" srcset="https://via.placeholder.com/800x300?text=Large+Screen" />
+      <img src="https://via.placeholder.com/400x200?text=Small+Screen" alt="Responsive demo image" style="max-width:100%;border-radius:6px;" />
+    </picture>
+
+    <h3>Figure &amp; Figcaption</h3>
+    <figure>
+      <img src="https://via.placeholder.com/300x180?text=Backend+Diagram" alt="Backend architecture" style="border-radius:6px;" />
+      <figcaption>Fig. 1 – Simple backend architecture diagram</figcaption>
+    </figure>
+
+    <h3>Audio</h3>
+    <audio controls>
+      <source src="audio-sample.mp3" type="audio/mpeg" />
+      Your browser does not support the audio element.
+    </audio>
+
+    <h3>Video</h3>
+    <video controls width="400" style="border-radius:6px;">
+      <source src="video-sample.mp4" type="video/mp4" />
+      <track kind="subtitles" src="subtitles.vtt" srclang="en" label="English" />
+      Your browser does not support the video element.
+    </video>
+
+    <h3>Progress &amp; Meter</h3>
+    <p>Download progress: <progress value="70" max="100">70%</progress></p>
+    <p>Disk usage: <meter value="0.6" min="0" max="1" low="0.3" high="0.7" optimum="0.1">60%</meter></p>
+  </section>
+
+  <!-- ===== PART F: Interactive Elements ===== -->
+  <section id="interactive">
+    <h2>Interactive Elements</h2>
+
+    <h3>Details / Summary (Accordion)</h3>
+    <details>
+      <summary>What is HTML5?</summary>
+      <p>HTML5 is the fifth major revision of the HyperText Markup Language, introducing semantic elements, multimedia support, and powerful APIs.</p>
+    </details>
+    <details>
+      <summary>What is the DOM?</summary>
+      <p>The Document Object Model (DOM) is a programming interface for HTML documents. It represents the page as a tree of nodes that scripts can manipulate.</p>
+    </details>
+
+    <h3>Datalist (Autocomplete Search)</h3>
+    <label>Search Framework:
+      <input type="text" list="frameworks" placeholder="Type a framework…" style="width:260px;" />
+      <datalist id="frameworks">
+        <option value="Express.js" />
+        <option value="Django" />
+        <option value="Flask" />
+        <option value="Spring Boot" />
+        <option value="FastAPI" />
+        <option value="Rails" />
+      </datalist>
+    </label>
+
+    <h3>Dialog (Modal)</h3>
+    <button onclick="document.getElementById('myDialog').showModal()">Open Modal</button>
+    <dialog id="myDialog">
+      <h3>Modal Dialog</h3>
+      <p>This is an HTML5 native <code>&lt;dialog&gt;</code> element.</p>
+      <form method="dialog">
+        <button>Close</button>
+      </form>
+    </dialog>
+  </section>
+</main>
+
+<section id="about">
+  <h2>About This Experiment</h2>
+  <p>Experiment 01 covers HTML5 semantic structure, text formatting, tables, forms, multimedia, and interactive elements as part of <strong>Backend Development Lab (CSFS3008P)</strong>.</p>
+  <address>
+    Author: Student | Course: CSFS3008P | UPES, Dehradun
+  </address>
+</section>
+
+<footer>
+  <p>&copy; 2024 Backend Development Lab | CSFS3008P | UPES</p>
+</footer>
+
+</body>
+</html>
