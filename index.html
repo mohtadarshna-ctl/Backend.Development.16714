@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Backend Development (CSFS3008P) — Lab & Theory Portal</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --surface: #111827;
+      --surface-2: #1a2234;
+      --border: #263147;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --accent: #6366f1;
+      --accent-hover: #818cf8;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --cyan: #06b6d4;
+      --radius: 10px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 300px;
+      min-width: 300px;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      position: sticky;
+      top: 0;
+    }
+    .brand {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand h1 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand p {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .search-box {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .search-box input {
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.85rem;
+      outline: none;
+    }
+    .search-box input:focus { border-color: var(--accent); }
+    .nav-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px 10px 24px;
+    }
+    .nav-group-title {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      padding: 14px 10px 6px;
+    }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.84rem;
+      color: var(--text);
+      transition: background 0.15s, color 0.15s;
+      margin-bottom: 2px;
+    }
+    .nav-item:hover { background: var(--surface-2); }
+    .nav-item.active {
+      background: rgba(99, 102, 241, 0.18);
+      color: #c7d2fe;
+      border: 1px solid rgba(99, 102, 241, 0.4);
+    }
+    .nav-item .badge {
+      font-size: 0.68rem;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    .nav-item .badge.live {
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--green);
+    }
+
+    /* Main */
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .topbar-left h2 { font-size: 1.15rem; font-weight: 700; }
+    .topbar-left p { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+    .topbar-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .btn:hover { border-color: var(--accent); background: #222d44; }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+
+    .content {
+      padding: 24px;
+      flex: 1;
+    }
+
+    /* Home Grid */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+    }
+    .stat-card .label { font-size: 0.78rem; color: var(--muted); }
+    .stat-card .value { font-size: 1.6rem; font-weight: 700; margin-top: 4px; }
+    .section-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin: 22px 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      cursor: pointer;
+      transition: transform 0.12s, border-color 0.15s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .card:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .card-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(99, 102, 241, 0.15);
+      color: #a5b4fc;
+    }
+    .card-tag.theory { background: rgba(6, 182, 212, 0.15); color: #67e8f9; }
+    .card-tag.live { background: rgba(16, 185, 129, 0.15); color: #6ee7b7; }
+    .card h3 { font-size: 0.96rem; font-weight: 600; }
+    .card p { font-size: 0.82rem; color: var(--muted); line-height: 1.45; }
+    .card-foot {
+      font-size: 0.75rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+
+    /* Detail Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      padding: 9px 16px;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      color: #fff;
+      border-bottom-color: var(--accent);
+    }
+
+    /* Live Preview */
+    .preview-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      border-radius: var(--radius);
+    }
+    .pill-row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .pill {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .preview-frame {
+      width: 100%;
+      height: 72vh;
+      min-height: 500px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: #fff;
+    }
+
+    /* Markdown View */
+    .md-body {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      line-height: 1.65;
+      font-size: 0.92rem;
+      overflow-x: auto;
+    }
+    .md-body h1, .md-body h2, .md-body h3 { margin: 1.2em 0 0.5em; color: #f9fafb; }
+    .md-body h1 { font-size: 1.5rem; border-bottom: 1px solid var(--border); padding-bottom: 8px; margin-top: 0; }
+    .md-body h2 { font-size: 1.2rem; }
+    .md-body p, .md-body ul, .md-body ol { margin-bottom: 0.85em; }
+    .md-body ul, .md-body ol { padding-left: 1.4em; }
+    .md-body a { color: var(--accent-hover); }
+    .md-body code {
+      background: var(--surface-2);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 0.85em;
+    }
+    .md-body pre {
+      background: #0d1117;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      overflow-x: auto;
+      margin: 12px 0;
+    }
+    .md-body pre code { background: transparent; padding: 0; }
+    .md-body table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.86rem;
+    }
+    .md-body th, .md-body td {
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      text-align: left;
+    }
+    .md-body th { background: var(--surface-2); }
+    .md-body blockquote {
+      border-left: 3px solid var(--accent);
+      padding-left: 12px;
+      color: var(--muted);
+      margin: 10px 0;
+    }
+
+    /* Code Viewer */
+    .code-box {
+      background: #0d1117;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-top: 12px;
+    }
+    .code-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .code-box pre {
+      margin: 0;
+      padding: 16px;
+      overflow-x: auto;
+      font-size: 0.84rem;
+      line-height: 1.5;
+    }
+
+    .mobile-toggle { display: none; }
+    @media (max-width: 860px) {
+      .sidebar {
+        position: fixed;
+        left: -310px;
+        z-index: 30;
+        transition: left 0.2s;
+      }
+      .sidebar.open { left: 0; }
+      .mobile-toggle { display: inline-flex; }
+    }
+  </style>
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <h1>🎓 Backend Dev Portal</h1>
+      <p>CSFS3008P · Lab &amp; Theory Explorer</p>
+    </div>
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Search experiments, units, files..." />
+    </div>
+    <div class="nav-scroll" id="navList"></div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <button class="btn mobile-toggle" id="menuBtn">☰ Menu</button>
+          <h2 id="pageTitle">Course Overview</h2>
+        </div>
+        <p id="pageSubtitle">Browse all Lab experiments (01–15) and Theory modules (Assignments 1–2 &amp; Units 1–5)</p>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn" id="homeBtn">🏠 Overview</button>
+        <a class="btn btn-primary" href="https://github.com/mohtadarshna-ctl/Backend.Development.16714" target="_blank" rel="noopener">GitHub Repo ↗</a>
+      </div>
+    </header>
+
+    <main class="content" id="contentArea"></main>
+  </div>
+
+  <script>
+    const REPO_URL = "https://github.com/mohtadarshna-ctl/Backend.Development.16714/tree/main/";
+
+    const MODULES = [
+      // LAB EXPERIMENTS
+      {
+        id: "exp01",
+        category: "lab",
+        label: "Exp 01 — HTML5 Elements",
+        short: "Exp 01",
+        description: "Comprehensive HTML5 showcase: semantic tags, forms, tables, media, canvas, SVG, details.",
+        readme: "lab/exp01/README.md",
+        previews: [{ name: "index.html", path: "lab/exp01/index.html" }],
+        files: ["lab/exp01/index.html", "lab/exp01/README.md"]
+      },
+      {
+        id: "exp02",
+        category: "lab",
+        label: "Exp 02 — CSS Stylesheets",
+        short: "Exp 02",
+        description: "Inline, internal, external CSS, selectors, Flexbox/Grid layout, and CSS animations.",
+        readme: "lab/exp02/README.md",
+        previews: [
+          { name: "External CSS", path: "lab/exp02/index-external.html" },
+          { name: "Internal CSS", path: "lab/exp02/index-internal.html" },
+          { name: "Inline CSS", path: "lab/exp02/index-inline.html" },
+          { name: "Selectors", path: "lab/exp02/index-selectors.html" },
+          { name: "Layout", path: "lab/exp02/index-layout.html" },
+          { name: "Animations", path: "lab/exp02/index-animations.html" }
+        ],
+        files: [
+          "lab/exp02/styles.css",
+          "lab/exp02/index-external.html",
+          "lab/exp02/index-internal.html",
+          "lab/exp02/index-inline.html",
+          "lab/exp02/index-selectors.html",
+          "lab/exp02/index-layout.html",
+          "lab/exp02/index-animations.html",
+          "lab/exp02/README.md"
+        ]
+      },
+      {
+        id: "exp03",
+        category: "lab",
+        label: "Exp 03 — Responsive Web Page",
+        short: "Exp 03",
+        description: "Responsive HTML + CSS web page using media queries, fluid grids, and mobile-first layout.",
+        readme: "lab/exp03/README.md",
+        previews: [{ name: "index.html", path: "lab/exp03/index.html" }],
+        files: ["lab/exp03/index.html", "lab/exp03/README.md"]
+      },
+      {
+        id: "exp04",
+        category: "lab",
+        label: "Exp 04 — Bootstrap & Tailwind",
+        short: "Exp 04",
+        description: "Responsive pages built with Bootstrap 5 and Tailwind CSS utility classes.",
+        readme: "lab/exp04/README.md",
+        previews: [
+          { name: "Bootstrap 5", path: "lab/exp04/exp04-bootstrap.html" },
+          { name: "Tailwind CSS", path: "lab/exp04/exp04-tailwind.html" }
+        ],
+        files: ["lab/exp04/exp04-bootstrap.html", "lab/exp04/exp04-tailwind.html", "lab/exp04/README.md"]
+      },
+      {
+        id: "exp05",
+        category: "lab",
+        label: "Exp 05 — JS Arrays, Objects & Functions",
+        short: "Exp 05",
+        description: "JavaScript fundamentals: arrays, objects, higher-order functions, and library utilities.",
+        readme: "lab/exp05/README.md",
+        previews: [{ name: "index.html", path: "lab/exp05/index.html" }],
+        files: [
+          "lab/exp05/index.html",
+          "lab/exp05/script.js",
+          "lab/exp05/script2.js",
+          "lab/exp05/library.js",
+          "lab/exp05/README.md"
+        ]
+      },
+      {
+        id: "exp07_08",
+        category: "lab",
+        label: "Exp 07 & 08 — ES6, DOM & Events",
+        short: "Exp 07–08",
+        description: "Combined ES6+ syntax, DOM manipulation, and interactive event handling.",
+        readme: "lab/exp07_08/README.md",
+        previews: [{ name: "index.html", path: "lab/exp07_08/index.html" }],
+        files: ["lab/exp07_08/index.html", "lab/exp07_08/app.js", "lab/exp07_08/README.md"]
+      },
+      {
+        id: "exp09_10_11",
+        category: "lab",
+        label: "Exp 09, 10 & 11 — AJAX, JSON, XML & jQuery",
+        short: "Exp 09–11",
+        description: "Combined AJAX fetch/XHR, JSON & XML parsing, and jQuery DOM operations.",
+        readme: "lab/exp09_10_11/README.md",
+        previews: [{ name: "index.html", path: "lab/exp09_10_11/index.html" }],
+        files: [
+          "lab/exp09_10_11/index.html",
+          "lab/exp09_10_11/app.js",
+          "lab/exp09_10_11/style.css",
+          "lab/exp09_10_11/students.json",
+          "lab/exp09_10_11/students.xml",
+          "lab/exp09_10_11/README.md"
+        ]
+      },
+      {
+        id: "exp12",
+        category: "lab",
+        label: "Exp 12 — Node, Express & EJS",
+        short: "Exp 12",
+        description: "Express.js server with EJS templates: home, users, profile, timetable, register.",
+        readme: "lab/exp12/README.md",
+        previews: [],
+        files: [
+          "lab/exp12/app.js",
+          "lab/exp12/package.json",
+          "lab/exp12/views/home.ejs",
+          "lab/exp12/views/users.ejs",
+          "lab/exp12/views/profile.ejs",
+          "lab/exp12/views/timetable.ejs",
+          "lab/exp12/views/register.ejs",
+          "lab/exp12/README.md"
+        ]
+      },
+      {
+        id: "exp13A",
+        category: "lab",
+        label: "Exp 13A — MongoDB & Express Login",
+        short: "Exp 13A",
+        description: "Authentication & user login system using Express, Mongoose, and MongoDB.",
+        readme: "lab/exp13A/README.md",
+        previews: [],
+        files: ["lab/exp13A/server.js", "lab/exp13A/package.json", "lab/exp13A/README.md"]
+      },
+      {
+        id: "exp14",
+        category: "lab",
+        label: "Exp 14 — PostgreSQL & MongoDB",
+        short: "Exp 14",
+        description: "SQL vs NoSQL comparison with PostgreSQL queries and MongoDB operations.",
+        readme: "lab/exp14/README.md",
+        previews: [],
+        files: ["lab/exp14/queries.sql", "lab/exp14/README.md"]
+      },
+      {
+        id: "exp15",
+        category: "lab",
+        label: "Exp 15 — Django Todo App",
+        short: "Exp 15",
+        description: "Full Django MVT Todo application with models, views, templates, admin, and static files.",
+        readme: "lab/exp15/README.md",
+        previews: [],
+        files: [
+          "lab/exp15/todo_project/manage.py",
+          "lab/exp15/todo_project/todo/models.py",
+          "lab/exp15/todo_project/todo/views.py",
+          "lab/exp15/todo_project/todo/urls.py",
+          "lab/exp15/todo_project/todo/admin.py",
+          "lab/exp15/todo_project/todo_project/settings.py",
+          "lab/exp15/todo_project/todo_project/urls.py",
+          "lab/exp15/todo_project/todo/templates/todo/base.html",
+          "lab/exp15/todo_project/todo/templates/todo/task_list.html",
+          "lab/exp15/todo_project/todo/templates/todo/add_task.html",
+          "lab/exp15/todo_project/todo/static/todo/css/style.css",
+          "lab/exp15/todo_project/todo/static/todo/js/app.js",
+          "lab/exp15/README.md"
+        ]
+      },
+
+      // THEORY ASSIGNMENTS & UNITS
+      {
+        id: "assignment1",
+        category: "theory",
+        label: "Assignment 1 — Notes App (LocalStorage)",
+        short: "Assignment 1",
+        description: "Browser-based Notes App using localStorage, sessionStorage, and JSON serialization.",
+        readme: "theory/assignment1/README.md",
+        previews: [{ name: "Notes App", path: "theory/assignment1/notes-app/index.html" }],
+        files: [
+          "theory/assignment1/notes-app/index.html",
+          "theory/assignment1/notes-app/app.js",
+          "theory/assignment1/README.md"
+        ]
+      },
+      {
+        id: "assignment2",
+        category: "theory",
+        label: "Assignment 2 — PostgreSQL JSONB",
+        short: "Assignment 2",
+        description: "PostgreSQL JSONB queries, GIN indexing, and MongoDB equivalents.",
+        readme: "theory/assignment2/README.md",
+        previews: [],
+        files: [
+          "theory/assignment2/queries.sql",
+          "theory/assignment2/mongodb-equivalent.js",
+          "theory/assignment2/README.md"
+        ]
+      },
+      {
+        id: "unit1",
+        category: "theory",
+        label: "Unit 1 — Backend Fundamentals",
+        short: "Unit 1",
+        description: "HTTP methods, Fetch API demo, and FastAPI REST service.",
+        readme: "theory/unit1-backend-fundamentals/README.md",
+        previews: [],
+        files: [
+          "theory/unit1-backend-fundamentals/http-fetch-demo.js",
+          "theory/unit1-backend-fundamentals/fastapi-rest/main.py",
+          "theory/unit1-backend-fundamentals/fastapi-rest/requirements.txt",
+          "theory/unit1-backend-fundamentals/README.md"
+        ]
+      },
+      {
+        id: "unit2",
+        category: "theory",
+        label: "Unit 2 — Databases & Auth",
+        short: "Unit 2",
+        description: "SQL CRUD, Mongoose CRUD, and JWT authentication in Node.js and FastAPI.",
+        readme: "theory/unit2-databases/README.md",
+        previews: [],
+        files: [
+          "theory/unit2-databases/crud-operations.sql",
+          "theory/unit2-databases/crud-mongoose.js",
+          "theory/unit2-databases/auth-jwt-node.js",
+          "theory/unit2-databases/auth-fastapi/main.py",
+          "theory/unit2-databases/README.md"
+        ]
+      },
+      {
+        id: "unit3",
+        category: "theory",
+        label: "Unit 3 — Web Frameworks",
+        short: "Unit 3",
+        description: "Express.js REST API with middleware and Django views.",
+        readme: "theory/unit3-frameworks/README.md",
+        previews: [],
+        files: [
+          "theory/unit3-frameworks/express-api/app.js",
+          "theory/unit3-frameworks/express-api/package.json",
+          "theory/unit3-frameworks/django-setup/views.py",
+          "theory/unit3-frameworks/README.md"
+        ]
+      },
+      {
+        id: "unit4",
+        category: "theory",
+        label: "Unit 4 — DevOps & Docker",
+        short: "Unit 4",
+        description: "Dockerfiles, .dockerignore, and container setups for FastAPI and Express.js.",
+        readme: "theory/unit4-devops/README.md",
+        previews: [],
+        files: [
+          "theory/unit4-devops/fastapi-app/Dockerfile",
+          "theory/unit4-devops/fastapi-app/main.py",
+          "theory/unit4-devops/fastapi-app/requirements.txt",
+          "theory/unit4-devops/express-app/Dockerfile",
+          "theory/unit4-devops/express-app/server.js",
+          "theory/unit4-devops/express-app/package.json",
+          "theory/unit4-devops/README.md"
+        ]
+      },
+      {
+        id: "unit5",
+        category: "theory",
+        label: "Unit 5 — Real-Time & Microservices",
+        short: "Unit 5",
+        description: "Socket.io server, browser WebSocket client, and microservices concepts.",
+        readme: "theory/unit5-advanced/README.md",
+        previews: [{ name: "Socket.io Client UI", path: "theory/unit5-advanced/public/client.html" }],
+        files: [
+          "theory/unit5-advanced/server.js",
+          "theory/unit5-advanced/public/client.html",
+          "theory/unit5-advanced/package.json",
+          "theory/unit5-advanced/README.md"
+        ]
+      }
+    ];
+
+    let activeModuleId = null;
+    let searchTerm = "";
+
+    const navList = document.getElementById("navList");
+    const contentArea = document.getElementById("contentArea");
+    const pageTitle = document.getElementById("pageTitle");
+    const pageSubtitle = document.getElementById("pageSubtitle");
+    const searchInput = document.getElementById("searchInput");
+    const sidebar = document.getElementById("sidebar");
+
+    document.getElementById("menuBtn").addEventListener("click", () => sidebar.classList.toggle("open"));
+    document.getElementById("homeBtn").addEventListener("click", () => {
+      activeModuleId = null;
+      window.location.hash = "";
+      render();
+    });
+    searchInput.addEventListener("input", (e) => {
+      searchTerm = e.target.value.trim().toLowerCase();
+      renderSidebar();
+      if (!activeModuleId) renderHome();
+    });
+
+    function matchesSearch(mod) {
+      if (!searchTerm) return true;
+      return (
+        mod.label.toLowerCase().includes(searchTerm) ||
+        mod.description.toLowerCase().includes(searchTerm) ||
+        mod.files.some(f => f.toLowerCase().includes(searchTerm))
+      );
+    }
+
+    function renderSidebar() {
+      const labs = MODULES.filter(m => m.category === "lab" && matchesSearch(m));
+      const theory = MODULES.filter(m => m.category === "theory" && matchesSearch(m));
+
+      let html = "";
+      if (labs.length) {
+        html += `<div class="nav-group-title">Lab Experiments (${labs.length})</div>`;
+        labs.forEach(m => {
+          html += `
+            <div class="nav-item ${activeModuleId === m.id ? "active" : ""}" onclick="selectModule('${m.id}')">
+              <span>${m.label}</span>
+              <span class="badge ${m.previews.length ? "live" : ""}">${m.previews.length ? "LIVE" : "CODE"}</span>
+            </div>`;
+        });
+      }
+      if (theory.length) {
+        html += `<div class="nav-group-title">Theory &amp; Assignments (${theory.length})</div>`;
+        theory.forEach(m => {
+          html += `
+            <div class="nav-item ${activeModuleId === m.id ? "active" : ""}" onclick="selectModule('${m.id}')">
+              <span>${m.label}</span>
+              <span class="badge ${m.previews.length ? "live" : ""}">${m.previews.length ? "LIVE" : "CODE"}</span>
+            </div>`;
+        });
+      }
+      navList.innerHTML = html || `<p style="padding:16px;color:var(--muted);font-size:0.84rem;">No matching items.</p>`;
+    }
+
+    function renderHome() {
+      pageTitle.textContent = "Backend Development — Course Portal";
+      pageSubtitle.textContent = "All Lab Experiments (01–15) and Theory Modules (Assignments 1–2 & Units 1–5)";
+
+      const labs = MODULES.filter(m => m.category === "lab" && matchesSearch(m));
+      const theory = MODULES.filter(m => m.category === "theory" && matchesSearch(m));
+      const liveCount = MODULES.filter(m => m.previews.length > 0).length;
+
+      contentArea.innerHTML = `
+        <div class="stats">
+          <div class="stat-card"><div class="label">Lab Modules</div><div class="value">11</div></div>
+          <div class="stat-card"><div class="label">Theory Assignments &amp; Units</div><div class="value">7</div></div>
+          <div class="stat-card"><div class="label">Live Interactive Demos</div><div class="value" style="color:var(--green)">${liveCount}</div></div>
+          <div class="stat-card"><div class="label">Root Docs</div><div class="value" style="font-size:1rem;margin-top:10px;"><a href="lab/README.md" target="_blank" style="color:var(--accent-hover)">lab/README</a> · <a href="theory/README.md" target="_blank" style="color:var(--cyan)">theory/README</a></div></div>
+        </div>
+
+        <div class="section-title">🧪 Lab Experiments</div>
+        <div class="card-grid">
+          ${labs.map(m => cardHTML(m)).join("")}
+        </div>
+
+        <div class="section-title">📚 Theory — Assignments &amp; Units</div>
+        <div class="card-grid">
+          ${theory.map(m => cardHTML(m)).join("")}
+        </div>
+      `;
+    }
+
+    function cardHTML(m) {
+      const hasLive = m.previews.length > 0;
+      return `
+        <div class="card" onclick="selectModule('${m.id}')">
+          <div>
+            <div class="card-head">
+              <span class="card-tag ${m.category === "theory" ? "theory" : ""}">${m.short}</span>
+              ${hasLive ? '<span class="card-tag live">● Live Preview</span>' : '<span class="card-tag">Code &amp; Docs</span>'}
+            </div>
+            <h3 style="margin-top:10px;">${m.label}</h3>
+            <p style="margin-top:6px;">${m.description}</p>
+          </div>
+          <div class="card-foot">
+            <span>${m.files.length} file${m.files.length > 1 ? "s" : ""}</span>
+            <span>Open →</span>
+          </div>
+        </div>
+      `;
+    }
+
+    window.selectModule = async function(id) {
+      activeModuleId = id;
+      window.location.hash = id;
+      sidebar.classList.remove("open");
+      render();
+    };
+
+    async function renderModule(mod) {
+      pageTitle.textContent = mod.label;
+      pageSubtitle.textContent = mod.description;
+
+      const defaultTab = mod.previews.length ? "preview" : "readme";
+      contentArea.innerHTML = `
+        <div class="tabs">
+          ${mod.previews.length ? `<button class="tab-btn ${defaultTab === "preview" ? "active" : ""}" data-tab="preview">🖥️ Live Preview</button>` : ""}
+          <button class="tab-btn ${defaultTab === "readme" ? "active" : ""}" data-tab="readme">📖 README &amp; Guide</button>
+          <button class="tab-btn" data-tab="code">💻 Source Code (${mod.files.length})</button>
+          <a class="tab-btn" href="${REPO_URL}${mod.files[0].split('/').slice(0, 2).join('/')}" target="_blank" rel="noopener" style="text-decoration:none;margin-left:auto;">View on GitHub ↗</a>
+        </div>
+        <div id="tabBody"></div>
+      `;
+
+      const tabBtns = contentArea.querySelectorAll(".tab-btn[data-tab]");
+      tabBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          tabBtns.forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          loadTab(mod, btn.dataset.tab);
+        });
+      });
+
+      loadTab(mod, defaultTab);
+    }
+
+    async function loadTab(mod, tab) {
+      const tabBody = document.getElementById("tabBody");
+
+      if (tab === "preview") {
+        let currentPreview = mod.previews[0];
+        tabBody.innerHTML = `
+          <div class="preview-bar">
+            <div class="pill-row">
+              ${mod.previews.map((p, idx) => `<button class="pill ${idx === 0 ? "active" : ""}" data-path="${p.path}">${p.name}</button>`).join("")}
+            </div>
+            <a id="openNewTab" class="btn btn-primary" href="${currentPreview.path}" target="_blank" rel="noopener">Open Full Page ↗</a>
+          </div>
+          <iframe id="previewFrame" class="preview-frame" src="${currentPreview.path}"></iframe>
+        `;
+        const pills = tabBody.querySelectorAll(".pill");
+        const frame = document.getElementById("previewFrame");
+        const openLink = document.getElementById("openNewTab");
+        pills.forEach(pill => {
+          pill.addEventListener("click", () => {
+            pills.forEach(p => p.classList.remove("active"));
+            pill.classList.add("active");
+            frame.src = pill.dataset.path;
+            openLink.href = pill.dataset.path;
+          });
+        });
+      }
+
+      if (tab === "readme") {
+        tabBody.innerHTML = `<div class="md-body">Loading ${mod.readme}...</div>`;
+        try {
+          const res = await fetch(mod.readme);
+          if (!res.ok) throw new Error(res.statusText);
+          const text = await res.text();
+          const rendered = window.marked ? marked.parse(text) : `<pre>${escapeHtml(text)}</pre>`;
+          tabBody.innerHTML = `<div class="md-body">${rendered}</div>`;
+          if (window.hljs) {
+            tabBody.querySelectorAll("pre code").forEach(el => hljs.highlightElement(el));
+          }
+        } catch (err) {
+          tabBody.innerHTML = `<div class="md-body"><p>Could not load README (${err.message}). Make sure you are viewing via HTTP/GitHub Pages.</p></div>`;
+        }
+      }
+
+      if (tab === "code") {
+        tabBody.innerHTML = `
+          <div class="pill-row" id="filePills">
+            ${mod.files.map((f, idx) => `<button class="pill ${idx === 0 ? "active" : ""}" data-file="${f}">${f.replace(/^(lab|theory)\/[^/]+\//, "")}</button>`).join("")}
+          </div>
+          <div id="codeViewer"></div>
+        `;
+        const pills = tabBody.querySelectorAll("#filePills .pill");
+        pills.forEach(p => {
+          p.addEventListener("click", () => {
+            pills.forEach(x => x.classList.remove("active"));
+            p.classList.add("active");
+            loadCodeFile(p.dataset.file);
+          });
+        });
+        loadCodeFile(mod.files[0]);
+      }
+    }
+
+    async function loadCodeFile(path) {
+      const viewer = document.getElementById("codeViewer");
+      viewer.innerHTML = `<div class="code-box"><div class="code-header"><span>${path}</span></div><pre>Loading...</pre></div>`;
+      try {
+        const res = await fetch(path);
+        if (!res.ok) throw new Error(res.statusText);
+        const code = await res.text();
+        viewer.innerHTML = `
+          <div class="code-box">
+            <div class="code-header">
+              <span>${path}</span>
+              <div style="display:flex;gap:8px;">
+                <button class="btn" id="copyCodeBtn">Copy</button>
+                <a class="btn" href="${path}" target="_blank" rel="noopener">Raw ↗</a>
+              </div>
+            </div>
+            <pre><code id="codeContent">${escapeHtml(code)}</code></pre>
+          </div>
+        `;
+        document.getElementById("copyCodeBtn").addEventListener("click", async () => {
+          await navigator.clipboard.writeText(code);
+          document.getElementById("copyCodeBtn").textContent = "Copied ✓";
+          setTimeout(() => (document.getElementById("copyCodeBtn").textContent = "Copy"), 1500);
+        });
+        if (window.hljs) {
+          hljs.highlightElement(document.getElementById("codeContent"));
+        }
+      } catch (err) {
+        viewer.innerHTML = `<div class="code-box"><pre>Error loading ${path}: ${err.message}</pre></div>`;
+      }
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    function render() {
+      renderSidebar();
+      const mod = MODULES.find(m => m.id === activeModuleId);
+      if (mod) renderModule(mod);
+      else renderHome();
+    }
+
+    window.addEventListener("hashchange", () => {
+      const h = window.location.hash.replace("#", "");
+      activeModuleId = MODULES.some(m => m.id === h) ? h : null;
+      render();
+    });
+
+    const initialHash = window.location.hash.replace("#", "");
+    if (MODULES.some(m => m.id === initialHash)) activeModuleId = initialHash;
+    render();
+  </script>
+</body>
+</html>
