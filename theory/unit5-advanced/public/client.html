@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Socket.io Client — Unit 5</title>
+  <!-- Socket.io client (served by the server automatically) -->
+  <script src="/socket.io/socket.io.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #1a1a2e; color: #e0e0e0; padding: 20px; }
+    h1  { color: #3498db; margin-bottom: 6px; }
+    .subtitle { color: #7f8c8d; font-size: .9rem; margin-bottom: 24px; }
+    .grid  { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+    .panel { background: #16213e; border-radius: 10px; padding: 16px; border: 1px solid #0f3460; }
+    .panel h2 { color: #3498db; border-bottom: 1px solid #0f3460; padding-bottom: 8px; margin-bottom: 12px; font-size: 1rem; }
+    .log   { background: #0d1117; border-radius: 6px; padding: 12px; min-height: 100px; max-height: 180px;
+             overflow-y: auto; font-family: monospace; font-size: .8rem; }
+    .log .msg   { padding: 2px 0; border-bottom: 1px solid #1a1a2e; }
+    .log .info  { color: #3498db; }
+    .log .ok    { color: #2ecc71; }
+    .log .warn  { color: #f39c12; }
+    .log .err   { color: #e74c3c; }
+    input[type="text"] { width: 100%; padding: 8px 10px; background: #0d1117; border: 1px solid #0f3460;
+                         border-radius: 6px; color: #e0e0e0; font-size: .9rem; margin-bottom: 8px; }
+    input:focus { outline: none; border-color: #3498db; }
+    button { padding: 8px 16px; border: none; border-radius: 6px; cursor: pointer; font-size: .85rem;
+             font-weight: 600; margin: 2px; transition: background .2s; }
+    .btn-blue  { background: #3498db; color: white; }
+    .btn-blue:hover { background: #2980b9; }
+    .btn-green { background: #27ae60; color: white; }
+    .btn-green:hover { background: #1e8449; }
+    .btn-red   { background: #e74c3c; color: white; }
+    .btn-red:hover { background: #c0392b; }
+    .btn-orange{ background: #e67e22; color: white; }
+    .status    { padding: 6px 12px; border-radius: 20px; font-size: .78rem; font-weight: 600; display: inline-block; }
+    .connected    { background: #1e8449; color: white; }
+    .disconnected { background: #c0392b; color: white; }
+    @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+<h1>⚡ Socket.io Demo — Unit 5</h1>
+<p class="subtitle">L49: WebSockets, Socket.io & Microservices Architecture | CSFS3008P Backend Development</p>
+
+<div style="margin-bottom:16px;">
+  Connection Status: <span id="statusBadge" class="status disconnected">Disconnected</span>
+  <span style="font-size:.8rem;color:#7f8c8d;margin-left:10px;" id="socketId">Socket ID: —</span>
+</div>
+
+<div class="grid">
+
+  <!-- TASK 1: Echo -->
+  <div class="panel">
+    <h2>Task 1 — Echo (single socket)</h2>
+    <input type="text" id="echoInput" placeholder="Type a message to echo…" />
+    <button class="btn-blue" onclick="sendEcho()">Send Echo</button>
+    <div class="log" id="echoLog"></div>
+    <p style="font-size:.75rem;color:#7f8c8d;margin-top:8px;">
+      Open in two tabs — replies stay per-socket (not shared between tabs).
+    </p>
+  </div>
+
+  <!-- TASK 2: Rooms -->
+  <div class="panel">
+    <h2>Task 2 — Rooms & Attendance</h2>
+    <input type="text" id="roomInput" placeholder="Class room ID (e.g. CSE301)" />
+    <button class="btn-green" onclick="joinRoom()">Join Room</button>
+    <button class="btn-red" onclick="leaveRoom()">Leave Room</button>
+    <br/><br/>
+    <input type="text" id="studentInput" placeholder="Student ID (e.g. 16714)" />
+    <button class="btn-orange" onclick="markAttendance(true)">✔ Present</button>
+    <button class="btn-red" onclick="markAttendance(false)">✗ Absent</button>
+    <div class="log" id="roomLog"></div>
+  </div>
+
+  <!-- TASK 2: Global Chat -->
+  <div class="panel">
+    <h2>Chat (broadcast or room)</h2>
+    <input type="text" id="chatRoom" placeholder="Room (leave blank for global)" />
+    <input type="text" id="chatSender" placeholder="Your name" value="Student" />
+    <input type="text" id="chatMsg" placeholder="Message…" />
+    <button class="btn-blue" onclick="sendChat()">Send</button>
+    <div class="log" id="chatLog"></div>
+  </div>
+
+  <!-- General Event Log -->
+  <div class="panel">
+    <h2>All Events Log</h2>
+    <button class="btn-red" onclick="document.getElementById('eventLog').innerHTML=''">Clear</button>
+    <div class="log" id="eventLog"></div>
+  </div>
+
+</div>
+
+<script>
+// ===== Connect to Socket.io server =====
+const socket = io();
+
+// ===== Helpers =====
+function addLog(containerId, text, type = "info") {
+  const log  = document.getElementById(containerId);
+  const div  = document.createElement("div");
+  div.className = `msg ${type}`;
+  div.textContent = `[${new Date().toLocaleTimeString()}] ${text}`;
+  log.prepend(div);
+}
+
+// ===== Connection Events =====
+socket.on("connect", () => {
+  document.getElementById("statusBadge").textContent = "Connected";
+  document.getElementById("statusBadge").className   = "status connected";
+  document.getElementById("socketId").textContent    = `Socket ID: ${socket.id}`;
+  addLog("eventLog", `Connected — ID: ${socket.id}`, "ok");
+});
+
+socket.on("disconnect", (reason) => {
+  document.getElementById("statusBadge").textContent = "Disconnected";
+  document.getElementById("statusBadge").className   = "status disconnected";
+  addLog("eventLog", `Disconnected: ${reason}`, "err");
+});
+
+// ===== Task 1: Echo =====
+function sendEcho() {
+  const msg = document.getElementById("echoInput").value.trim();
+  if (!msg) return;
+  socket.emit("echo", msg);
+  addLog("echoLog", `Sent: ${msg}`, "info");
+  addLog("eventLog", `emit echo: "${msg}"`, "info");
+  document.getElementById("echoInput").value = "";
+}
+socket.on("echo:reply", (reply) => {
+  addLog("echoLog", `Reply: ${reply}`, "ok");
+  addLog("eventLog", `on echo:reply: ${reply}`, "ok");
+});
+
+// ===== Task 2: Rooms =====
+let currentRoom = null;
+
+function joinRoom() {
+  const room = document.getElementById("roomInput").value.trim();
+  if (!room) return;
+  socket.emit("join", room);
+  currentRoom = room;
+  addLog("roomLog", `Joining room: ${room}`, "info");
+}
+socket.on("joined", ({ room }) => {
+  addLog("roomLog", `✅ Joined room: ${room}`, "ok");
+  addLog("eventLog", `on joined: room=${room}`, "ok");
+});
+socket.on("presence", (msg) => {
+  addLog("roomLog", `👥 ${msg}`, "warn");
+  addLog("eventLog", `on presence: ${msg}`, "warn");
+});
+socket.on("left", ({ room }) => {
+  addLog("roomLog", `Left room: ${room}`, "warn");
+});
+
+function leaveRoom() {
+  if (!currentRoom) return;
+  socket.emit("leave", currentRoom);
+  addLog("roomLog", `Leaving room: ${currentRoom}`, "warn");
+  currentRoom = null;
+}
+
+function markAttendance(present) {
+  const classId   = document.getElementById("roomInput").value.trim() || currentRoom;
+  const studentId = document.getElementById("studentInput").value.trim();
+  if (!classId || !studentId) { alert("Enter a room and student ID first"); return; }
+  socket.emit("attendance:mark", { classId, studentId, present });
+  addLog("roomLog", `📋 Marked ${studentId} as ${present ? "Present ✔" : "Absent ✗"} in ${classId}`, "info");
+  addLog("eventLog", `emit attendance:mark — class=${classId} student=${studentId} present=${present}`, "info");
+}
+socket.on("attendance:update", (event) => {
+  addLog("roomLog", `📋 Update: ${event.studentId} = ${event.present ? "✔ Present" : "✗ Absent"}`, "ok");
+  addLog("eventLog", `on attendance:update: ${JSON.stringify(event)}`, "ok");
+});
+socket.on("audit", (event) => {
+  addLog("eventLog", `on audit (broadcast): ${JSON.stringify(event)}`, "warn");
+});
+
+// ===== Chat =====
+function sendChat() {
+  const room   = document.getElementById("chatRoom").value.trim() || null;
+  const text   = document.getElementById("chatMsg").value.trim();
+  const sender = document.getElementById("chatSender").value.trim() || "Student";
+  if (!text) return;
+  socket.emit("chat:message", { room, text, sender });
+  document.getElementById("chatMsg").value = "";
+}
+socket.on("chat:message", ({ text, sender, at }) => {
+  addLog("chatLog", `${sender}: ${text} (${at})`, "ok");
+  addLog("eventLog", `on chat:message: ${sender} → ${text}`, "ok");
+});
+socket.on("notification", ({ message }) => {
+  addLog("eventLog", `on notification: ${message}`, "warn");
+});
+
+// Keyboard shortcut: Enter to send echo or chat
+document.getElementById("echoInput").addEventListener("keydown", e => { if (e.key === "Enter") sendEcho(); });
+document.getElementById("chatMsg").addEventListener("keydown",  e => { if (e.key === "Enter") sendChat(); });
+</script>
+
+</body>
+</html>
