@@ -1,4 +1,4 @@
-# 🎓 Backend Development — CSFS3008P
+# Backend Development — CSFS3008P
 
 **University:** UPES, Dehradun  
 **Course:** Backend Development (CSFS3008P)  
@@ -6,7 +6,7 @@
 
 ---
 
-## 📁 Repository Structure
+##  Repository Structure
 
 ```
 Backend.Development.16714/
@@ -16,7 +16,7 @@ Backend.Development.16714/
 
 ---
 
-## 🧪 Lab Experiments
+##  Lab Experiments
 
 > Full experiment index → **[lab/README.md](./lab/README.md)**
 
@@ -36,7 +36,7 @@ Backend.Development.16714/
 
 ---
 
-## 📚 Theory
+## Theory
 
 > Full theory index → **[theory/README.md](./theory/README.md)**
 
@@ -50,7 +50,7 @@ Backend.Development.16714/
 
 ---
 
-## ⚙️ Tech Stack
+## Tech Stack
 
 | Layer | Technologies |
 |-------|-------------|
@@ -61,7 +61,7 @@ Backend.Development.16714/
 
 ---
 
-## 📋 Course Outcomes
+##  Course Outcomes
 
 | CO | Description |
 |----|-------------|
