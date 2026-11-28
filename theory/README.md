@@ -1,4 +1,4 @@
-# 📚 Backend Development — Theory (CSFS3008P)
+#  Backend Development — Theory (CSFS3008P)
 
 **Repository:** [Backend.Development.16714](https://github.com/mohtadarshna-ctl/Backend.Development.16714)  
 **Source:** [https://upessocs.github.io/#d=/Lectures/Backend%20Development/Theory/](https://upessocs.github.io/#d=/Lectures/Backend%20Development/Theory/)
@@ -7,7 +7,7 @@ This folder contains all theory assignments and unit-wise code implementations f
 
 ---
 
-## 📁 Folder Structure
+##  Folder Structure
 
 ```
 theory/
@@ -23,7 +23,7 @@ theory/
 
 ---
 
-## 📝 Assignments
+## Assignments
 
 | # | Folder | Topic | Description |
 |---|--------|-------|-------------|
@@ -46,7 +46,7 @@ theory/
 
 ---
 
-## 🖥️ Units (Code Files)
+##  Units (Code Files)
 
 | Unit | Folder | Topics | Key Files |
 |------|--------|--------|-----------|
@@ -117,11 +117,11 @@ theory/
 
 ---
 
-## 🔗 Quick Links
+##  Quick Links
 
 | Resource | Link |
 |----------|------|
-| 🏠 Root README | [../README.md](../README.md) |
-| 🧪 Lab Folder | [../lab/README.md](../lab/README.md) |
-| 📖 Course Source | [upessocs.github.io — Theory](https://upessocs.github.io/#d=/Lectures/Backend%20Development/Theory/) |
-| 🐙 GitHub Repo | [Backend.Development.16714](https://github.com/mohtadarshna-ctl/Backend.Development.16714) |
+|  Root README | [../README.md](../README.md) |
+|  Lab Folder | [../lab/README.md](../lab/README.md) |
+|  Course Source | [upessocs.github.io — Theory](https://upessocs.github.io/#d=/Lectures/Backend%20Development/Theory/) |
+|  GitHub Repo | [Backend.Development.16714](https://github.com/mohtadarshna-ctl/Backend.Development.16714) |
